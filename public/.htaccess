@@ -49,6 +49,7 @@ ErrorDocument 404 /fa/missing.html
   RewriteRule ^ /%1 [R=301,L]
 
   # 4) real files (scripts, images, fonts, robots.txt, sitemap.xml, api/*.php) are served as-is
+  RewriteRule ^favicon\.ico$ /icon.svg [L]
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
@@ -61,11 +62,11 @@ ErrorDocument 404 /fa/missing.html
   RewriteRule ^(en/.+?)/?$ $1.html [L]
 
   # 7) Persian pages and their navigation data live under /fa
-  RewriteCond $1 !^(en|fa|_next|api|shots)(/|$)
+  RewriteCond $1 !^(en|fa|_next|api|shots|cafe)(/|$)
   RewriteCond %{DOCUMENT_ROOT}/fa/$1 -f
   RewriteRule ^(.+)$ fa/$1 [L]
 
-  RewriteCond $1 !^(en|fa|_next|api|shots)(/|$)
+  RewriteCond $1 !^(en|fa|_next|api|shots|cafe)(/|$)
   RewriteCond %{DOCUMENT_ROOT}/fa/$1.html -f
   RewriteRule ^(.+?)/?$ fa/$1.html [L]
 </IfModule>

@@ -102,7 +102,7 @@ export default function Header() {
           <div className="header__actions">
             <LangSwitch />
             <ThemeToggle />
-            <TransitionLink href="/contact" className="btn btn--primary btn--sm header__cta">
+            <TransitionLink href="/contact" className="btn btn--primary btn--sm header__cta" onClick={closeMenu}>
               <span>{t.common.start}</span>
               <Arrow />
             </TransitionLink>

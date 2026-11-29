@@ -3,6 +3,8 @@
 // Works on PHP 7.4+ with the standard cPanel mail() setup.
 declare(strict_types=1);
 
+require_once __DIR__ . '/error-log.php';
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -65,8 +67,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // only accept posts from our own pages
 $host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && strtolower((string) parse_url($origin, PHP_URL_HOST)) !== $host) {
+$origin = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+$referer = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+$srcHost = $origin !== ''
+    ? strtolower((string) parse_url($origin, PHP_URL_HOST))
+    : ($referer !== '' ? strtolower((string) parse_url($referer, PHP_URL_HOST)) : '');
+if ($host === '' || $srcHost === '' || $srcHost !== $host) {
     reply(403, ['ok' => false, 'error' => 'origin']);
 }
 

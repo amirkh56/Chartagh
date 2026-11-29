@@ -70,6 +70,9 @@ export const viewport = {
 // Runs before paint so night mode never flashes. Day is the default.
 const THEME_SCRIPT = `try{document.documentElement.dataset.theme=localStorage.getItem('chartagh-theme')==='night'?'night':'day'}catch(e){}`;
 
+// Runs before the app bundles so failed chunks and hydration errors are recorded too.
+const DIAGNOSTICS_SCRIPT = `(function(){var sent=Object.create(null);function log(type,message,source,line,column){var key=type+'|'+message+'|'+source;if(sent[key])return;sent[key]=1;var body=JSON.stringify({type:type,message:String(message||'').slice(0,1200),source:String(source||'').split('?')[0].slice(-500),line:Number(line)||0,column:Number(column)||0,path:location.pathname.slice(0,300),time:new Date().toISOString()});try{if(navigator.sendBeacon){navigator.sendBeacon('/api/log.php',new Blob([body],{type:'text/plain'}));}else{fetch('/api/log.php',{method:'POST',body:body,headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'same-origin'}).catch(function(){});}}catch(e){}}window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window){var url=t.src||t.href||'';if(url)log('resource_error',t.tagName+' failed',url,0,0);return;}log('js_error',e.message,e.filename,e.lineno,e.colno);},true);window.addEventListener('unhandledrejection',function(e){var r=e.reason;log('promise_rejection',r&&r.message||String(r||'unhandled rejection'),'');});})();`;
+
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -79,6 +82,9 @@ export default async function RootLayout({ children, params }) {
       <body>
         <Script id="theme" strategy="beforeInteractive">
           {THEME_SCRIPT}
+        </Script>
+        <Script id="diagnostics" strategy="beforeInteractive">
+          {DIAGNOSTICS_SCRIPT}
         </Script>
         <PatternVars />
         <a className="skip" href="#main">

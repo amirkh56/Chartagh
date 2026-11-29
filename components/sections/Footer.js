@@ -46,7 +46,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <span>{f.copy}</span>
-          <button className="to-top" onClick={() => lenis?.scrollTo(0, { duration: 1.6 })}>
+          <button className="to-top" onClick={() => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))}>
             {f.top} <Arrow className="arrow--up" />
           </button>
         </div>
