@@ -24,7 +24,7 @@ const SCORES = [
   { v: 97 },
 ];
 
-function Ring({ v, label, play }) {
+function Ring({ v, label }) {
   const { n } = useLang();
   const C = 2 * Math.PI * 26;
   return (
@@ -38,7 +38,8 @@ function Ring({ v, label, play }) {
           className="score__fg"
           strokeDasharray={C}
           initial={{ strokeDashoffset: C }}
-          animate={{ strokeDashoffset: play ? C * (1 - v / 100) : C }}
+          whileInView={{ strokeDashoffset: C * (1 - v / 100) }}
+          viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
         />
       </svg>
@@ -106,8 +107,8 @@ function Mock({ stage }) {
               className="mk-code"
               dir="ltr"
               initial={{ clipPath: 'inset(0 100% 0 0)' }}
-              animate={{ clipPath: 'inset(0 0% 0 0)' }}
-              exit={{ clipPath: 'inset(0 100% 0 0)' }}
+              whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+              viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.7, ease: EASE }}
             >
               {CODE.map(([k, s], i) => (
@@ -115,7 +116,8 @@ function Mock({ stage }) {
                   key={i}
                   className={`c-${k}`}
                   initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
                   transition={{ delay: 0.35 + i * 0.07 }}
                 >
                   {s.replace('{title}', sc.codeTitle).replace('{cta}', sc.codeButton)}
@@ -130,8 +132,8 @@ function Mock({ stage }) {
               key="launch"
               className="mk-launch"
               initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.6, ease: EASE }}
             >
               <span className="mk-live">
@@ -139,7 +141,7 @@ function Mock({ stage }) {
               </span>
               <div className="mk-scores">
                 {SCORES.map((s, i) => (
-                  <Ring key={i} v={s.v} label={sc.scores[i]} play />
+                  <Ring key={i} v={s.v} label={sc.scores[i]} />
                 ))}
               </div>
             </motion.div>
