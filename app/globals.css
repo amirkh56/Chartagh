@@ -3577,81 +3577,159 @@ li {
 /* client voices */
 .voices {
   padding: clamp(50px, 8vw, 100px) 0;
+  overflow: hidden;
 }
-.voices__chat {
+.voices__tags {
   display: grid;
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.2vw, 36px) clamp(16px, 2.4vw, 26px);
+  align-items: start;
+  padding-top: 12px;
 }
-.voice {
-  max-width: min(680px, 94%);
+.vtag {
   margin: 0;
+  position: relative;
+}
+.vtag::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  inset-inline: -16px;
+  height: 5px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(125deg, var(--sand) 0 6px, var(--terracotta) 6px 10px);
+  box-shadow: 0 3px 6px rgba(36, 19, 14, 0.18);
+  z-index: 1;
+  pointer-events: none;
+}
+.vtag__body {
+  position: relative;
+  padding: 58px 18px 22px;
+  border-radius: 50% 50% 20px 20px / 54px 54px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 42px -24px rgba(36, 19, 14, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform-origin: 50% 24px;
+  animation: tagSway calc(5s + (var(--i, 0) * 0.55s)) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -0.9s);
+  transition: box-shadow 0.35s var(--ease);
+}
+.vtag:nth-child(even) .vtag__body {
+  background: var(--brick-dark);
+  border-color: transparent;
+  color: var(--kahgel);
+  box-shadow: 0 24px 44px -22px rgba(36, 19, 14, 0.42), inset 0 1px 0 rgba(248, 221, 211, 0.14);
+}
+.vtag__body:hover {
+  animation-duration: 2.6s;
+  box-shadow: 0 28px 50px -20px rgba(36, 19, 14, 0.34);
+}
+.vtag__knot {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 6px;
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--sand), var(--terracotta));
+  box-shadow: 0 2px 6px rgba(36, 19, 14, 0.25);
+  z-index: 3;
+}
+.vtag__hole {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2.5px solid var(--sand);
+  box-shadow: inset 0 2px 5px rgba(36, 19, 14, 0.28);
+  z-index: 2;
+}
+.vtag__inner {
+  position: relative;
+  padding: 14px 14px 16px;
+  border-radius: 16px;
+  border: 1.5px dashed color-mix(in srgb, currentColor 18%, transparent);
+}
+.vtag__top {
   display: flex;
-  align-items: flex-end;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
 }
-.voice:nth-child(even) {
-  flex-direction: row-reverse;
-  margin-inline-start: auto;
-}
-.voice__avatar {
+.vtag__avatar {
   flex: none;
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1.5px solid color-mix(in srgb, currentColor 20%, transparent);
+  background: var(--bg-2);
   display: grid;
   place-items: center;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 900;
   color: #fff;
 }
-.voice__avatar img {
+.vtag__avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.voice__bubble {
-  padding: 16px clamp(18px, 2.2vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: 22px 22px 6px 22px;
-  background: var(--surface);
+.vtag__meta {
+  min-width: 0;
 }
-.voice:nth-child(even) .voice__bubble {
-  border-radius: 22px 22px 22px 6px;
-  background: var(--brick-dark);
-  border-color: transparent;
-  color: var(--kahgel);
-}
-.voice__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
+.vtag__head {
   margin: 0;
   font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.35;
 }
-.voice__head span {
-  direction: ltr;
-  font-size: 0.8rem;
+.vtag__domain {
+  display: block;
+  font-size: 0.78rem;
   font-weight: 600;
-  opacity: 0.65;
+  opacity: 0.68;
 }
-.voice__who {
-  margin: 2px 0 10px;
-  font-size: 0.85rem;
+.vtag__who {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--accent-text);
 }
-.voice:nth-child(even) .voice__who {
+.vtag:nth-child(even) .vtag__who {
   color: var(--sand);
 }
-.voice blockquote {
+.vtag blockquote {
   margin: 0;
-  line-height: 1.9;
+  font-size: 0.94rem;
+  line-height: 1.85;
 }
-@media (max-width: 760px) {
-  .voice__avatar {
+@keyframes tagSway {
+  0% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+  100% {
+    transform: rotate(-1.4deg);
+  }
+}
+@media (max-width: 980px) {
+  .voices__tags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .voices__tags {
+    grid-template-columns: 1fr;
+  }
+  .vtag__avatar {
     width: 42px;
     height: 42px;
   }
