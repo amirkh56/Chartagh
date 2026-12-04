@@ -744,8 +744,19 @@ input, select, textarea { font: inherit; color: inherit; }
   font-weight: 300;
   margin-top: auto;
 }
-.footer a { color: var(--sand); font-weight: 600; }
-.footer a:hover { color: #fff; }
+.footer__credit { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; color: rgba(248, 221, 211, 0.85); }
+.footer__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #fff;
+  transition: background .3s var(--ease);
+}
+.footer__badge img { width: 26px; height: 26px; border-radius: 8px; }
+.footer__badge:hover { background: rgba(248, 221, 211, 0.08); }
 
 /* ========== Responsive ========== */
 @media (max-width: 768px) {
