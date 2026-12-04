@@ -7,10 +7,16 @@
   <title>منوی چارطاق کافه</title>
   <meta name="description" content="منوی آنلاین و سیستم سفارش‌گیری کافه رستوران چارطاق؛ دسته‌بندی نوشیدنی، غذا و دسر با امکان فراخوانی گارسون و ثبت سفارش میز.">
   <link rel="canonical" href="https://chartagh.agency/cafe/">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="uploads/logo-brick.svg" type="image/svg+xml">
+  <meta property="og:title" content="منوی چارطاق کافه">
+  <meta property="og:description" content="منوی آنلاین کافه رستوران چارطاق؛ سفارش از روی میز و صدا زدن گارسون.">
+  <meta property="og:image" content="https://chartagh.agency/cafe/uploads/menu/banner.webp">
+  <meta property="og:locale" content="fa_IR">
+  <link rel="preload" href="fonts/YekanBakhFaNum-REGULAR.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#menu">رفتن به منو</a>
 
   <!-- Active Order Bar (hidden by default) -->
   <div class="active-order-bar" id="activeOrderBar" style="display:none">
@@ -32,7 +38,7 @@
         <span id="headerTitle">چارطاق کافه</span>
       </div>
       <div class="header__actions">
-        <button class="btn btn--sm btn--ghost" onclick="openCallModal()">
+        <button class="btn btn--sm btn--ghost header__call" onclick="openCallModal()">
           <i data-lucide="bell-ring"></i>
           <span>صدا زدن گارسون</span>
         </button>
@@ -42,27 +48,33 @@
 
   <!-- Hero -->
   <section class="hero-banner" id="heroBanner">
-    <div class="container">
+    <div class="container hero-banner__inner">
+      <span class="hero-banner__eyebrow">منوی دیجیتال · سفارش از روی میز</span>
       <h1 id="heroTitle">چارطاق کافه</h1>
       <p id="heroDesc">طعم هنر، عطر خلاقیت</p>
       <div class="menu-search">
         <span class="menu-search__icon"><i data-lucide="search"></i></span>
-        <input type="text" id="searchInput" placeholder="جستجوی قهوه، پیتزا، پاستا، دسر..." oninput="handleSearch(this.value)">
+        <label for="searchInput" class="sr-only">جستجو در منو</label>
+        <input type="search" id="searchInput" autocomplete="off" enterkeyhint="search" placeholder="جستجوی قهوه، پیتزا، پاستا، دسر..." oninput="handleSearch(this.value)">
       </div>
     </div>
   </section>
 
   <!-- Menu -->
-  <section class="container menu-container">
-    <!-- Parent Category Tabs -->
-    <div class="parent-cats" id="parentCats"></div>
-    <!-- Sub Category Tabs -->
-    <div class="sub-cats" id="subCats"></div>
-    <!-- Products -->
-    <div class="products-section">
-      <div class="products-grid" id="productsGrid"></div>
-    </div>
-  </section>
+  <main id="menu" class="menu-container">
+    <nav class="menu-nav" aria-label="دسته‌بندی منو">
+      <div class="container">
+        <div class="parent-cats" id="parentCats"></div>
+        <div class="sub-cats" id="subCats"></div>
+      </div>
+    </nav>
+    <section class="container products-section" aria-live="polite">
+      <h2 class="products-title" id="productsTitle"></h2>
+      <div class="products-grid" id="productsGrid">
+        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      </div>
+    </section>
+  </main>
 
   <!-- Cart FAB -->
   <button class="cart-fab" id="cartFab" onclick="toggleCart()" aria-label="سبد سفارش">
@@ -74,7 +86,7 @@
   <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 
   <!-- Cart Panel -->
-  <div class="cart-panel" id="cartPanel">
+  <aside class="cart-panel" id="cartPanel" aria-label="سبد سفارش">
     <div class="cart-panel__header">
       <h3><i data-lucide="shopping-bag"></i> سبد سفارش</h3>
       <button class="cart-panel__close" onclick="toggleCart()" aria-label="بستن"><i data-lucide="x"></i></button>
@@ -86,7 +98,7 @@
         <span class="cart-total__price" id="cartTotal">۰ تومان</span>
       </div>
       <div class="cart-table-input">
-        <input type="number" id="cartTableNumber" placeholder="شماره میز شما" min="1" max="99" inputmode="numeric">
+        <input type="text" id="cartTableNumber" placeholder="شماره میز شما" inputmode="numeric" pattern="[0-9۰-۹]*" maxlength="3" autocomplete="off" aria-label="شماره میز">
       </div>
       <textarea class="cart-notes" id="cartNotes" placeholder="توضیحات اضافه (اختیاری)..." rows="2"></textarea>
       <button class="btn btn--primary btn--block" onclick="submitOrder()">
@@ -94,14 +106,15 @@
         <span>ارسال سفارش</span>
       </button>
     </div>
-  </div>
+  </aside>
 
   <!-- Call Waiter Modal -->
-  <div class="modal-overlay" id="callModal">
-    <div class="modal">
+  <div class="modal-overlay" id="callModal" onclick="if(event.target===this)closeCallModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="callTitle">
       <div class="modal__icon"><i data-lucide="bell-ring"></i></div>
-      <h3>صدا زدن گارسون</h3>
-      <input type="number" id="callTableNumber" placeholder="شماره میز خود را وارد کنید" min="1" max="99" inputmode="numeric">
+      <h3 id="callTitle">صدا زدن گارسون</h3>
+      <p class="modal__hint">شماره‌ی میز رو بزن تا گارسون سر میزت بیاد.</p>
+      <input type="text" id="callTableNumber" placeholder="شماره میز خود را وارد کنید" inputmode="numeric" pattern="[0-9۰-۹]*" maxlength="3" autocomplete="off" aria-label="شماره میز">
       <div class="modal__btns">
         <button class="btn btn--primary" onclick="submitCall()">ارسال درخواست</button>
         <button class="btn btn--ghost" onclick="closeCallModal()">انصراف</button>
@@ -110,12 +123,12 @@
   </div>
 
   <!-- Toast Container -->
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p>طراحی و توسعه توسط <a href="https://chartagh.agency/" target="_blank">آژانس چارطاق</a></p>
+      <p>طراحی و توسعه توسط <a href="https://chartagh.agency/" target="_blank" rel="noopener">آژانس چارطاق</a></p>
       <a href="admin" class="btn btn--sm btn--ghost footer__admin">
         <i data-lucide="settings"></i>
         <span>پنل مدیریت</span>

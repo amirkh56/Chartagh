@@ -1,0 +1,1133 @@
+{
+  "settings": {
+    "cafeName": "چارطاق کافه",
+    "cafeNameEn": "Chartagh Cafe",
+    "logo": "uploads/logo-brick.svg",
+    "banner": "uploads/menu/banner.webp",
+    "description": "کافه رستوران چارطاق — طعم هنر، عطر خلاقیت",
+    "address": "آدرس کافه رستوران چارطاق",
+    "phone": "09123456789",
+    "instagram": "chartagh.cafe",
+    "tableCount": 20,
+    "adminPassword": "chartagh1403"
+  },
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "نوشیدنی گرم",
+      "icon": "coffee",
+      "image": "",
+      "parentCategory": "نوشیدنی",
+      "order": 1
+    },
+    {
+      "id": "cat-2",
+      "name": "نوشیدنی سرد",
+      "icon": "cup-soda",
+      "image": "",
+      "parentCategory": "نوشیدنی",
+      "order": 2
+    },
+    {
+      "id": "cat-3",
+      "name": "چای و دمنوش",
+      "icon": "leaf",
+      "image": "",
+      "parentCategory": "نوشیدنی",
+      "order": 3
+    },
+    {
+      "id": "cat-4",
+      "name": "شیک و اسموتی",
+      "icon": "milk",
+      "image": "",
+      "parentCategory": "نوشیدنی",
+      "order": 4
+    },
+    {
+      "id": "cat-5",
+      "name": "موکتل",
+      "icon": "martini",
+      "image": "",
+      "parentCategory": "نوشیدنی",
+      "order": 5
+    },
+    {
+      "id": "cat-6",
+      "name": "پیتزا",
+      "icon": "pizza",
+      "image": "",
+      "parentCategory": "فست‌فود",
+      "order": 6
+    },
+    {
+      "id": "cat-7",
+      "name": "برگر",
+      "icon": "sandwich",
+      "image": "",
+      "parentCategory": "فست‌فود",
+      "order": 7
+    },
+    {
+      "id": "cat-8",
+      "name": "ساندویچ",
+      "icon": "sandwich",
+      "image": "",
+      "parentCategory": "فست‌فود",
+      "order": 8
+    },
+    {
+      "id": "cat-9",
+      "name": "سوخاری و مرغ",
+      "icon": "drumstick",
+      "image": "",
+      "parentCategory": "فست‌فود",
+      "order": 9
+    },
+    {
+      "id": "cat-10",
+      "name": "پاستا",
+      "icon": "utensils",
+      "image": "",
+      "parentCategory": "غذا",
+      "order": 10
+    },
+    {
+      "id": "cat-11",
+      "name": "استیک و گریل",
+      "icon": "flame",
+      "image": "",
+      "parentCategory": "غذا",
+      "order": 11
+    },
+    {
+      "id": "cat-12",
+      "name": "سالاد",
+      "icon": "salad",
+      "image": "",
+      "parentCategory": "غذا",
+      "order": 12
+    },
+    {
+      "id": "cat-13",
+      "name": "پیش‌غذا",
+      "icon": "soup",
+      "image": "",
+      "parentCategory": "غذا",
+      "order": 13
+    },
+    {
+      "id": "cat-14",
+      "name": "کیک و دسر",
+      "icon": "cake-slice",
+      "image": "",
+      "parentCategory": "دسر",
+      "order": 14
+    },
+    {
+      "id": "cat-15",
+      "name": "بستنی",
+      "icon": "ice-cream-cone",
+      "image": "",
+      "parentCategory": "دسر",
+      "order": 15
+    },
+    {
+      "id": "cat-16",
+      "name": "وافل و پنکیک",
+      "icon": "croissant",
+      "image": "",
+      "parentCategory": "دسر",
+      "order": 16
+    }
+  ],
+  "products": [
+    {
+      "id": "p-1",
+      "categoryId": "cat-1",
+      "name": "اسپرسو",
+      "price": 85000,
+      "image": "uploads/menu/p-1.webp",
+      "ingredients": [
+        "قهوه عربیکا",
+        "آب"
+      ],
+      "available": false,
+      "order": 1
+    },
+    {
+      "id": "p-2",
+      "categoryId": "cat-1",
+      "name": "دابل اسپرسو",
+      "price": 110000,
+      "image": "uploads/menu/p-2.webp",
+      "ingredients": [
+        "دابل شات قهوه عربیکا",
+        "آب"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-3",
+      "categoryId": "cat-1",
+      "name": "آمریکانو",
+      "price": 95000,
+      "image": "uploads/menu/p-3.webp",
+      "ingredients": [
+        "اسپرسو",
+        "آب داغ"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-4",
+      "categoryId": "cat-1",
+      "name": "کاپوچینو",
+      "price": 120000,
+      "image": "uploads/menu/p-4.webp",
+      "ingredients": [
+        "اسپرسو",
+        "شیر بخار داده",
+        "فوم شیر"
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "p-5",
+      "categoryId": "cat-1",
+      "name": "لاته",
+      "price": 125000,
+      "image": "uploads/menu/p-5.webp",
+      "ingredients": [
+        "اسپرسو",
+        "شیر بخار داده"
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "p-6",
+      "categoryId": "cat-1",
+      "name": "موکا",
+      "price": 140000,
+      "image": "uploads/menu/p-6.webp",
+      "ingredients": [
+        "اسپرسو",
+        "شکلات",
+        "شیر بخار داده",
+        "خامه"
+      ],
+      "available": true,
+      "order": 6
+    },
+    {
+      "id": "p-7",
+      "categoryId": "cat-1",
+      "name": "کارامل ماکیاتو",
+      "price": 145000,
+      "image": "uploads/menu/p-7.webp",
+      "ingredients": [
+        "اسپرسو",
+        "شیر",
+        "سس کارامل",
+        "وانیل"
+      ],
+      "available": true,
+      "order": 7
+    },
+    {
+      "id": "p-8",
+      "categoryId": "cat-1",
+      "name": "هات چاکلت",
+      "price": 115000,
+      "image": "uploads/menu/p-8.webp",
+      "ingredients": [
+        "شکلات تلخ",
+        "شیر",
+        "خامه",
+        "پودر کاکائو"
+      ],
+      "available": true,
+      "order": 8
+    },
+    {
+      "id": "p-9",
+      "categoryId": "cat-2",
+      "name": "آیس لاته",
+      "price": 135000,
+      "image": "uploads/menu/p-9.webp",
+      "ingredients": [
+        "اسپرسو",
+        "شیر سرد",
+        "یخ"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-10",
+      "categoryId": "cat-2",
+      "name": "آیس آمریکانو",
+      "price": 105000,
+      "image": "uploads/menu/p-10.webp",
+      "ingredients": [
+        "اسپرسو",
+        "آب سرد",
+        "یخ"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-11",
+      "categoryId": "cat-2",
+      "name": "کلد برو",
+      "price": 130000,
+      "image": "uploads/menu/p-11.webp",
+      "ingredients": [
+        "قهوه دم‌سرد ۲۴ ساعته",
+        "یخ"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-12",
+      "categoryId": "cat-2",
+      "name": "فراپه کارامل",
+      "price": 155000,
+      "image": "uploads/menu/p-12.webp",
+      "ingredients": [
+        "اسپرسو",
+        "شیر",
+        "یخ",
+        "سس کارامل",
+        "خامه"
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "p-13",
+      "categoryId": "cat-2",
+      "name": "فراپه موکا",
+      "price": 155000,
+      "image": "uploads/menu/p-13.webp",
+      "ingredients": [
+        "اسپرسو",
+        "شکلات",
+        "شیر",
+        "یخ",
+        "خامه"
+      ],
+      "available": false,
+      "order": 5
+    },
+    {
+      "id": "p-14",
+      "categoryId": "cat-3",
+      "name": "چای ایرانی",
+      "price": 50000,
+      "image": "uploads/menu/p-14.webp",
+      "ingredients": [
+        "چای ممتاز لاهیجان"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-15",
+      "categoryId": "cat-3",
+      "name": "چای زعفرانی",
+      "price": 70000,
+      "image": "uploads/menu/p-15.webp",
+      "ingredients": [
+        "چای ایرانی",
+        "زعفران",
+        "هل"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-16",
+      "categoryId": "cat-3",
+      "name": "دمنوش بابونه",
+      "price": 65000,
+      "image": "uploads/menu/p-16.webp",
+      "ingredients": [
+        "گل بابونه",
+        "عسل"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-17",
+      "categoryId": "cat-3",
+      "name": "دمنوش به‌لیمو و نعناع",
+      "price": 70000,
+      "image": "uploads/menu/p-17.webp",
+      "ingredients": [
+        "به‌لیمو",
+        "نعناع فلفلی",
+        "عسل"
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "p-18",
+      "categoryId": "cat-3",
+      "name": "ماسالا چای",
+      "price": 85000,
+      "image": "uploads/menu/p-18.webp",
+      "ingredients": [
+        "چای سیاه",
+        "شیر",
+        "دارچین",
+        "هل",
+        "زنجبیل",
+        "میخک"
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "p-19",
+      "categoryId": "cat-4",
+      "name": "شیک شکلات",
+      "price": 160000,
+      "image": "uploads/menu/p-19.webp",
+      "ingredients": [
+        "شیر",
+        "بستنی وانیلی",
+        "شکلات",
+        "خامه"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-20",
+      "categoryId": "cat-4",
+      "name": "شیک توت‌فرنگی",
+      "price": 165000,
+      "image": "uploads/menu/p-20.webp",
+      "ingredients": [
+        "شیر",
+        "بستنی وانیلی",
+        "توت‌فرنگی تازه",
+        "خامه"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-21",
+      "categoryId": "cat-4",
+      "name": "شیک موز و کارامل",
+      "price": 160000,
+      "image": "uploads/menu/p-21.webp",
+      "ingredients": [
+        "شیر",
+        "بستنی",
+        "موز",
+        "سس کارامل"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-22",
+      "categoryId": "cat-4",
+      "name": "اسموتی انبه",
+      "price": 170000,
+      "image": "uploads/menu/p-22.webp",
+      "ingredients": [
+        "انبه",
+        "ماست یونانی",
+        "عسل",
+        "یخ"
+      ],
+      "available": false,
+      "order": 4
+    },
+    {
+      "id": "p-23",
+      "categoryId": "cat-4",
+      "name": "اسموتی توت‌مخلوط",
+      "price": 175000,
+      "image": "uploads/menu/p-23.webp",
+      "ingredients": [
+        "توت‌فرنگی",
+        "بلوبری",
+        "تمشک",
+        "ماست",
+        "عسل"
+      ],
+      "available": true,
+      "order": 5
+    },
+    {
+      "id": "p-24",
+      "categoryId": "cat-5",
+      "name": "موهیتو کلاسیک",
+      "price": 135000,
+      "image": "uploads/menu/p-24.webp",
+      "ingredients": [
+        "لیمو ترش",
+        "نعناع",
+        "شکر",
+        "سودا",
+        "یخ"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-25",
+      "categoryId": "cat-5",
+      "name": "موهیتو توت‌فرنگی",
+      "price": 145000,
+      "image": "uploads/menu/p-25.webp",
+      "ingredients": [
+        "توت‌فرنگی",
+        "لیمو ترش",
+        "نعناع",
+        "سودا",
+        "یخ"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-26",
+      "categoryId": "cat-5",
+      "name": "بلولاگون",
+      "price": 140000,
+      "image": "uploads/menu/p-26.webp",
+      "ingredients": [
+        "شربت بلوکوراسائو",
+        "لیمو ترش",
+        "سودا",
+        "یخ"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-27",
+      "categoryId": "cat-5",
+      "name": "پینا کولادا",
+      "price": 150000,
+      "image": "uploads/menu/p-27.webp",
+      "ingredients": [
+        "شیر نارگیل",
+        "آناناس",
+        "خامه",
+        "یخ"
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "p-28",
+      "categoryId": "cat-6",
+      "name": "پیتزا مارگاریتا",
+      "price": 220000,
+      "image": "uploads/menu/p-28.webp",
+      "ingredients": [
+        "خمیر دست‌ساز",
+        "سس گوجه",
+        "موزارلا",
+        "ریحان تازه"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-29",
+      "categoryId": "cat-6",
+      "name": "پیتزا پپرونی",
+      "price": 280000,
+      "image": "uploads/menu/p-29.webp",
+      "ingredients": [
+        "خمیر دست‌ساز",
+        "سس گوجه",
+        "موزارلا",
+        "پپرونی"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-30",
+      "categoryId": "cat-6",
+      "name": "پیتزا سبزیجات",
+      "price": 240000,
+      "image": "uploads/menu/p-30.webp",
+      "ingredients": [
+        "خمیر",
+        "سس گوجه",
+        "موزارلا",
+        "فلفل دلمه",
+        "زیتون",
+        "قارچ",
+        "پیاز"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-31",
+      "categoryId": "cat-6",
+      "name": "پیتزا مخصوص چارطاق",
+      "price": 320000,
+      "image": "uploads/menu/p-31.webp",
+      "ingredients": [
+        "خمیر دست‌ساز",
+        "سس مخصوص",
+        "موزارلا",
+        "گوشت چرخ‌کرده",
+        "قارچ",
+        "فلفل",
+        "زیتون"
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "p-32",
+      "categoryId": "cat-7",
+      "name": "چیزبرگر کلاسیک",
+      "price": 230000,
+      "image": "uploads/menu/p-32.webp",
+      "ingredients": [
+        "نان برگر",
+        "گوشت گوساله ۱۵۰g",
+        "چدار",
+        "کاهو",
+        "گوجه",
+        "پیاز",
+        "سس مخصوص"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-33",
+      "categoryId": "cat-7",
+      "name": "دابل برگر",
+      "price": 310000,
+      "image": "uploads/menu/p-33.webp",
+      "ingredients": [
+        "نان برگر",
+        "۲ لایه گوشت گوساله",
+        "چدار",
+        "کاهو",
+        "گوجه",
+        "خیارشور",
+        "سس"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-34",
+      "categoryId": "cat-7",
+      "name": "چیکن برگر",
+      "price": 210000,
+      "image": "uploads/menu/p-34.webp",
+      "ingredients": [
+        "نان برگر",
+        "فیله مرغ سوخاری",
+        "کاهو",
+        "گوجه",
+        "سس رنچ"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-35",
+      "categoryId": "cat-7",
+      "name": "برگر قارچ و پنیر",
+      "price": 260000,
+      "image": "uploads/menu/p-35.webp",
+      "ingredients": [
+        "نان برگر",
+        "گوشت گوساله",
+        "قارچ سوته",
+        "پنیر گودا",
+        "سس ترافل"
+      ],
+      "available": false,
+      "order": 4
+    },
+    {
+      "id": "p-36",
+      "categoryId": "cat-8",
+      "name": "ساندویچ کلاب",
+      "price": 195000,
+      "image": "uploads/menu/p-36.webp",
+      "ingredients": [
+        "نان تست",
+        "مرغ گریل",
+        "بیکن",
+        "کاهو",
+        "گوجه",
+        "تخم‌مرغ",
+        "سس مایونز"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-37",
+      "categoryId": "cat-8",
+      "name": "ساندویچ ژامبون مرغ",
+      "price": 170000,
+      "image": "uploads/menu/p-37.webp",
+      "ingredients": [
+        "نان باگت",
+        "ژامبون مرغ",
+        "پنیر گودا",
+        "کاهو",
+        "خیارشور"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-38",
+      "categoryId": "cat-8",
+      "name": "هات‌داگ مخصوص",
+      "price": 160000,
+      "image": "uploads/menu/p-38.webp",
+      "ingredients": [
+        "نان هات‌داگ",
+        "سوسیس آلمانی",
+        "پنیر",
+        "خیارشور",
+        "سس خردل و کچاپ"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-39",
+      "categoryId": "cat-9",
+      "name": "فیله استریپس",
+      "price": 195000,
+      "image": "uploads/menu/p-39.webp",
+      "ingredients": [
+        "فیله مرغ سوخاری",
+        "سس رنچ",
+        "سیب‌زمینی"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-40",
+      "categoryId": "cat-9",
+      "name": "بال مرغ سوخاری",
+      "price": 180000,
+      "image": "uploads/menu/p-40.webp",
+      "ingredients": [
+        "بال مرغ",
+        "سس بوفالو",
+        "کرفس"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-41",
+      "categoryId": "cat-9",
+      "name": "ناگت مرغ",
+      "price": 155000,
+      "image": "uploads/menu/p-41.webp",
+      "ingredients": [
+        "سینه مرغ",
+        "سوخاری",
+        "سس عسل‌ماسترد"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-42",
+      "categoryId": "cat-10",
+      "name": "پاستا آلفردو",
+      "price": 215000,
+      "image": "uploads/menu/p-42.webp",
+      "ingredients": [
+        "فتوچینه",
+        "خامه",
+        "پنیر پارمزان",
+        "سیر",
+        "مرغ گریل"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-43",
+      "categoryId": "cat-10",
+      "name": "پاستا بلونز",
+      "price": 230000,
+      "image": "uploads/menu/p-43.webp",
+      "ingredients": [
+        "اسپاگتی",
+        "گوشت چرخ‌کرده",
+        "سس گوجه",
+        "پیاز",
+        "پنیر"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-44",
+      "categoryId": "cat-10",
+      "name": "پاستا پستو",
+      "price": 210000,
+      "image": "uploads/menu/p-44.webp",
+      "ingredients": [
+        "پنه",
+        "سس پستو",
+        "پنیر پارمزان",
+        "فندق"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-45",
+      "categoryId": "cat-11",
+      "name": "استیک گوشت",
+      "price": 420000,
+      "image": "uploads/menu/p-45.webp",
+      "ingredients": [
+        "فیله گوساله ۲۵۰g",
+        "سس قارچ",
+        "سبزیجات گریل",
+        "سیب‌زمینی"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-46",
+      "categoryId": "cat-11",
+      "name": "فیله مرغ گریل",
+      "price": 245000,
+      "image": "uploads/menu/p-46.webp",
+      "ingredients": [
+        "سینه مرغ",
+        "سس لیمو و ریحان",
+        "برنج",
+        "سبزیجات"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-47",
+      "categoryId": "cat-12",
+      "name": "سالاد سزار",
+      "price": 165000,
+      "image": "uploads/menu/p-47.webp",
+      "ingredients": [
+        "کاهو رومی",
+        "سینه مرغ گریل",
+        "نان تست",
+        "سس سزار",
+        "پنیر پارمزان"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-48",
+      "categoryId": "cat-12",
+      "name": "سالاد یونانی",
+      "price": 145000,
+      "image": "uploads/menu/p-48.webp",
+      "ingredients": [
+        "خیار",
+        "گوجه",
+        "فلفل دلمه",
+        "پیاز قرمز",
+        "زیتون",
+        "پنیر فتا"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-49",
+      "categoryId": "cat-13",
+      "name": "سوپ قارچ",
+      "price": 95000,
+      "image": "uploads/menu/p-49.webp",
+      "ingredients": [
+        "قارچ",
+        "خامه",
+        "پیاز",
+        "سیر",
+        "نان تست"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-50",
+      "categoryId": "cat-13",
+      "name": "سیب‌زمینی سرخ‌کرده",
+      "price": 85000,
+      "image": "uploads/menu/p-50.webp",
+      "ingredients": [
+        "سیب‌زمینی",
+        "نمک",
+        "سس کچاپ"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-51",
+      "categoryId": "cat-13",
+      "name": "نان سیر",
+      "price": 75000,
+      "image": "uploads/menu/p-51.webp",
+      "ingredients": [
+        "نان باگت",
+        "کره سیر",
+        "پنیر موزارلا",
+        "جعفری"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-52",
+      "categoryId": "cat-13",
+      "name": "پیاز حلقه‌ای سوخاری",
+      "price": 90000,
+      "image": "uploads/menu/p-52.webp",
+      "ingredients": [
+        "پیاز",
+        "آرد سوخاری",
+        "سس رنچ"
+      ],
+      "available": true,
+      "order": 4
+    },
+    {
+      "id": "p-53",
+      "categoryId": "cat-14",
+      "name": "چیزکیک توت‌فرنگی",
+      "price": 135000,
+      "image": "uploads/menu/p-53.webp",
+      "ingredients": [
+        "بیسکوییت",
+        "کرم‌چیز",
+        "توت‌فرنگی",
+        "خامه"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-54",
+      "categoryId": "cat-14",
+      "name": "براونی شکلاتی",
+      "price": 115000,
+      "image": "uploads/menu/p-54.webp",
+      "ingredients": [
+        "شکلات تلخ",
+        "کره",
+        "آرد",
+        "گردو",
+        "بستنی وانیلی"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-55",
+      "categoryId": "cat-14",
+      "name": "تیرامیسو",
+      "price": 140000,
+      "image": "uploads/menu/p-55.webp",
+      "ingredients": [
+        "بیسکوییت ساووایاردی",
+        "قهوه اسپرسو",
+        "ماسکارپونه",
+        "پودر کاکائو"
+      ],
+      "available": true,
+      "order": 3
+    },
+    {
+      "id": "p-56",
+      "categoryId": "cat-14",
+      "name": "کرم‌بروله",
+      "price": 125000,
+      "image": "uploads/menu/p-56.webp",
+      "ingredients": [
+        "خامه",
+        "تخم‌مرغ",
+        "وانیل",
+        "شکر کاراملی"
+      ],
+      "available": false,
+      "order": 4
+    },
+    {
+      "id": "p-57",
+      "categoryId": "cat-15",
+      "name": "بستنی سنتی زعفرانی",
+      "price": 95000,
+      "image": "uploads/menu/p-57.webp",
+      "ingredients": [
+        "شیر",
+        "خامه",
+        "زعفران",
+        "گلاب",
+        "پسته"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-58",
+      "categoryId": "cat-15",
+      "name": "ساندی شکلاتی",
+      "price": 130000,
+      "image": "uploads/menu/p-58.webp",
+      "ingredients": [
+        "بستنی وانیلی",
+        "سس شکلات",
+        "خامه",
+        "بادام‌زمینی"
+      ],
+      "available": true,
+      "order": 2
+    },
+    {
+      "id": "p-59",
+      "categoryId": "cat-16",
+      "name": "وافل بلژیکی",
+      "price": 155000,
+      "image": "uploads/menu/p-59.webp",
+      "ingredients": [
+        "خمیر وافل",
+        "شکلات",
+        "توت‌فرنگی",
+        "موز",
+        "خامه"
+      ],
+      "available": true,
+      "order": 1
+    },
+    {
+      "id": "p-60",
+      "categoryId": "cat-16",
+      "name": "پنکیک نوتلا",
+      "price": 145000,
+      "image": "uploads/menu/p-60.webp",
+      "ingredients": [
+        "خمیر پنکیک",
+        "نوتلا",
+        "موز",
+        "خامه",
+        "بادام"
+      ],
+      "available": true,
+      "order": 2
+    }
+  ],
+  "orders": [
+    {
+      "id": "id-1795467511659-22f692",
+      "tableNumber": 2,
+      "items": [
+        {
+          "id": "p-4",
+          "name": "کاپوچینو",
+          "price": 120000,
+          "qty": 1
+        },
+        {
+          "id": "p-33",
+          "name": "دابل برگر",
+          "price": 310000,
+          "qty": 1
+        },
+        {
+          "id": "p-32",
+          "name": "چیزبرگر کلاسیک",
+          "price": 230000,
+          "qty": 1
+        }
+      ],
+      "notes": "shghn hqhti",
+      "total": 660000,
+      "status": "done",
+      "time": "2026-11-23T20:58:31.659Z"
+    },
+    {
+      "id": "id-1795467615964-1b1227",
+      "tableNumber": 2,
+      "items": [
+        {
+          "id": "p-1",
+          "name": "اسپرسو",
+          "price": 85000,
+          "qty": 3
+        }
+      ],
+      "notes": " بدون شیر باشه",
+      "total": 255000,
+      "status": "done",
+      "time": "2026-11-23T21:00:15.964Z"
+    },
+    {
+      "id": "id-1795467899953-3aaaf0",
+      "tableNumber": 2,
+      "items": [
+        {
+          "id": "p-1",
+          "name": "اسپرسو",
+          "price": 85000,
+          "qty": 3
+        }
+      ],
+      "notes": "بدون شیر باشه",
+      "total": 255000,
+      "status": "done",
+      "time": "2026-11-23T21:04:59.954Z"
+    }
+  ],
+  "calls": [
+    {
+      "id": "id-1795468253491-39643e",
+      "tableNumber": 1,
+      "time": "2026-11-23T21:10:53.491Z",
+      "seen": true
+    },
+    {
+      "id": "id-1795468310481-8bd99f",
+      "tableNumber": 21,
+      "time": "2026-11-23T21:11:50.481Z",
+      "seen": true
+    }
+  ]
+}

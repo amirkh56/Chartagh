@@ -1,7 +1,9 @@
 /* ========== چارطاق کافه — Hybrid API / Static Demo Store ========== */
 (function (global) {
   let demoMode = null; // null = undetected, true = static localStorage, false = Node server
-  const DB_KEY = 'chartagh-cafe-demo-db';
+  // bump the version whenever data/db.json changes, so returning visitors drop the stale copy
+  const DB_KEY = 'chartagh-cafe-demo-db-v2';
+  try { localStorage.removeItem('chartagh-cafe-demo-db'); } catch {}
   const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('chartagh-cafe-events') : null;
 
   function uid() {
@@ -10,7 +12,8 @@
 
   async function detectMode() {
     if (demoMode !== null) return demoMode;
-    if (location.protocol === 'file:' || location.hostname === 'chartagh.agency' || location.hostname === 'www.chartagh.agency') {
+    // static hosting (no Node server): skip the probe request
+    if (location.protocol === 'file:' || /(^|.)chartagh.agency$/.test(location.hostname)) {
       demoMode = true;
       return true;
     }
@@ -54,7 +57,8 @@
     const db = await getDemoDB();
 
     if (clean === 'api/menu' && method === 'GET') {
-      return { settings: db.settings, categories: db.categories, products: db.products };
+      const { adminPassword, ...settings } = db.settings;
+      return { settings, categories: db.categories, products: db.products };
     }
 
     if (clean === 'api/login' && method === 'POST') {
@@ -193,6 +197,7 @@
     }
 
     if (clean === 'api/settings' && method === 'PUT') {
+      if (!body.adminPassword) delete body.adminPassword;
       Object.assign(db.settings, body);
       saveDemoDB(db);
       return db.settings;
@@ -210,7 +215,9 @@
         return { ok: !data.error, json: async () => data };
       }
       const clean = path.replace(/^\/+/, '');
-      return fetch(clean, options);
+      const token = localStorage.getItem('cafe-token');
+      const headers = Object.assign({}, options.headers, token ? { Authorization: 'Bearer ' + token } : {});
+      return fetch(clean, Object.assign({}, options, { headers }));
     },
     upload: async (file) => {
       const isDemo = await detectMode();
@@ -224,7 +231,8 @@
       }
       const formData = new FormData();
       formData.append('file', file);
-      const res = await fetch('api/upload', { method: 'POST', body: formData });
+      const token = localStorage.getItem('cafe-token');
+      const res = await fetch('api/upload', { method: 'POST', body: formData, headers: token ? { Authorization: 'Bearer ' + token } : {} });
       const data = await res.json();
       return data.url || '';
     },
@@ -238,7 +246,7 @@
         }
         return () => {};
       }
-      const es = new EventSource('api/events');
+      const es = new EventSource('api/events?token=' + encodeURIComponent(localStorage.getItem('cafe-token') || ''));
       es.onmessage = (e) => {
         try {
           onEvent(JSON.parse(e.data));

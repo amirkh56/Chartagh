@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#24130e">
+  <title>پنل مدیریت — چارطاق کافه</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div class="login-page" id="loginPage">
+    <div class="login-box">
+      <div class="login-box__icon"><i data-lucide="coffee"></i></div>
+      <h2>پنل مدیریت</h2>
+      <p>چارطاق کافه</p>
+      <input type="password" id="loginPassword" placeholder="رمز عبور" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="btn btn--primary btn--block" onclick="doLogin()">
+        <i data-lucide="log-in"></i>
+        <span>ورود</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Layout -->
+  <div class="admin-layout" id="adminLayout" style="display:none">
+
+    <!-- Mobile Topbar -->
+    <header class="admin-topbar">
+      <button class="admin-menu-toggle" onclick="toggleSidebar()" aria-label="منو">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="admin-topbar__title">
+        <i data-lucide="coffee"></i>
+        <span>مدیریت چارطاق کافه</span>
+      </div>
+      <a href="./" class="admin-topbar__link" title="مشاهده منو" aria-label="مشاهده منو">
+        <i data-lucide="external-link"></i>
+      </a>
+    </header>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="admin-sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <button class="admin-sidebar__close" onclick="toggleSidebar()" aria-label="بستن"><i data-lucide="x"></i></button>
+      <div class="admin-sidebar__brand">
+        <i data-lucide="coffee"></i>
+        <span>چارطاق کافه</span>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item active" data-page="dashboard" onclick="goPage('dashboard')">
+          <span class="admin-nav-item__icon"><i data-lucide="layout-dashboard"></i></span> داشبورد
+        </button>
+        <button class="admin-nav-item" data-page="categories" onclick="goPage('categories')">
+          <span class="admin-nav-item__icon"><i data-lucide="folder-tree"></i></span> دسته‌بندی‌ها
+        </button>
+        <button class="admin-nav-item" data-page="products" onclick="goPage('products')">
+          <span class="admin-nav-item__icon"><i data-lucide="utensils"></i></span> محصولات
+        </button>
+        <button class="admin-nav-item" data-page="orders" onclick="goPage('orders')">
+          <span class="admin-nav-item__icon"><i data-lucide="clipboard-list"></i></span> سفارشات
+          <span class="admin-nav-item__badge" id="ordersCount" style="display:none">0</span>
+        </button>
+        <button class="admin-nav-item" data-page="calls" onclick="goPage('calls')">
+          <span class="admin-nav-item__icon"><i data-lucide="bell-ring"></i></span> درخواست گارسون
+          <span class="admin-nav-item__badge" id="callsCount" style="display:none">0</span>
+        </button>
+        <button class="admin-nav-item" data-page="settings" onclick="goPage('settings')">
+          <span class="admin-nav-item__icon"><i data-lucide="settings"></i></span> تنظیمات
+        </button>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <a href="./" class="btn btn--sm btn--ghost admin-sidebar__btn" style="margin-bottom:8px;">
+          <i data-lucide="external-link"></i> مشاهده منو
+        </a>
+        <button class="btn btn--sm btn--ghost admin-sidebar__btn" onclick="doLogout()">
+          <i data-lucide="log-out"></i> خروج
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="adminMain"></main>
+  </div>
+
+  <!-- Form Modal -->
+  <div class="form-modal" id="formModal">
+    <div class="form-modal__box" id="formModalBox"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/lucide.min.js"></script>
+  <script src="js/demo-store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
