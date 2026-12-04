@@ -202,7 +202,7 @@ ol {
   animation: spin 60s linear infinite reverse;
 }
 /* Keep the tea signature animation; pause other decorative loops for cooler, older devices. */
-body *:not(.tea__steam):not(.tea__svg):not(.tea__svg *),
+body *:not(.tea__steam):not(.tea__svg):not(.tea__svg *):not(.mock *),
 body *::before,
 body *::after {
   animation: none !important;
@@ -3553,7 +3553,7 @@ html[lang='en'] .footer__word span {
 }
 
 /* no looping or decorative CSS animation; the tea steam and the case-study page scroll stay */
-body *:not(.tea__steam):not(.dev-screen--scroll img),
+body *:not(.tea__steam):not(.dev-screen--scroll img):not(.mock *),
 body *::before,
 body *::after {
   animation: none !important;

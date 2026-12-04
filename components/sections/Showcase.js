@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useScroll, useSpring } from 'framer-motion';
 import { Words, EASE } from '../motion';
 import { Pattern, Toranj } from '../Ornaments';
 import { starStr } from '@/lib/patterns';
@@ -52,9 +52,11 @@ function Ring({ v, label }) {
 function Mock({ stage }) {
   const { t } = useLang();
   const sc = t.showcase;
-  const is = (n) => (stage >= n ? ` is-${n}` : '');
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true, amount: 0.4 });
+  const is = (n) => (seen && stage >= n ? ` is-${n}` : '');
   return (
-    <div className={`mock${is(1)}${is(2)}${is(3)}${is(4)}`} data-stage={stage}>
+    <div ref={ref} className={`mock${is(1)}${is(2)}${is(3)}${is(4)}`} data-stage={stage}>
       <div className="mock__bar">
         <span className="mock__dots">
           <i />
@@ -101,14 +103,13 @@ function Mock({ stage }) {
         </svg>
 
         <AnimatePresence>
-          {stage === 3 && (
+          {seen && stage === 3 && (
             <motion.pre
               key="code"
               className="mk-code"
               dir="ltr"
               initial={{ clipPath: 'inset(0 100% 0 0)' }}
-              whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
-              viewport={{ once: true, amount: 0.35 }}
+              animate={{ clipPath: 'inset(0 0% 0 0)' }}
               transition={{ duration: 0.7, ease: EASE }}
             >
               {CODE.map(([k, s], i) => (
@@ -116,8 +117,7 @@ function Mock({ stage }) {
                   key={i}
                   className={`c-${k}`}
                   initial={{ opacity: 0, x: -8 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.35 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.35 + i * 0.07 }}
                 >
                   {s.replace('{title}', sc.codeTitle).replace('{cta}', sc.codeButton)}
@@ -127,13 +127,12 @@ function Mock({ stage }) {
               <span className="mk-caret" />
             </motion.pre>
           )}
-          {stage === 4 && (
+          {seen && stage === 4 && (
             <motion.div
               key="launch"
               className="mk-launch"
               initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.35 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, ease: EASE }}
             >
               <span className="mk-live">
