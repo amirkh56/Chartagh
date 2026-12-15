@@ -1,132 +1,86 @@
 'use client';
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Reveal, Tilt, EASE } from './motion';
-import { Arrow, Pattern, Toranj } from './Ornaments';
+import { Reveal, Tilt, Magnetic } from './motion';
+import { Arrow, Pattern } from './Ornaments';
 import { useLang } from './Lang';
-import ContactLinks from './ContactLinks';
+import ContactLinks, { CONTACTS, EMAIL } from './ContactLinks';
 
-function Chips({ name, options, multi, value, onChange }) {
-  return (
-    <div className="chips" role="group">
-      {options.map((o) => {
-        const on = multi ? value.includes(o) : value === o;
-        return (
-          <label key={o} className={`chip-opt ${on ? 'is-on' : ''}`}>
-            <input
-              type={multi ? 'checkbox' : 'radio'}
-              name={name}
-              value={o}
-              checked={on}
-              onChange={() => onChange(multi ? (on ? value.filter((v) => v !== o) : [...value, o]) : o)}
-            />
-            {o}
-          </label>
-        );
-      })}
-    </div>
-  );
-}
+const TG = CONTACTS.find((c) => c.key === 'telegram');
+const IG = CONTACTS.find((c) => c.key === 'instagram');
 
 export default function ContactForm() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const c = t.contact;
-  const [services, setServices] = useState([]);
-  const [budget, setBudget] = useState('');
-  const [state, setState] = useState('idle'); // idle | sending | sent
-  const [error, setError] = useState('');
-
-  const submit = async (e) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    if (!String(data.get('name')).trim() || !String(data.get('contact')).trim()) {
-      setError(c.error);
-      return;
-    }
-    setError('');
-    setState('sending');
-    // `next dev` has no PHP; the real endpoint is public/api/contact.php on the host
-    if (process.env.NODE_ENV === 'development') {
-      setTimeout(() => setState('sent'), 800);
-      return;
-    }
-    try {
-      const res = await fetch('/api/contact.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          contact: data.get('contact'),
-          message: data.get('message'),
-          website: data.get('website'), // honeypot
-          services,
-          budget,
-          lang,
-        }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (res.ok && body.ok) return setState('sent');
-      setError(body.error === 'rate' ? c.rate : body.error === 'required' ? c.error : c.failed);
-    } catch {
-      setError(c.failed);
-    }
-    setState('idle');
-  };
 
   return (
     <section className="contact container">
-      <Reveal className="contact__form-wrap">
-        <AnimatePresence mode="wait">
-          {state !== 'sent' ? (
-            <motion.form key="form" className="contact__form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4 }}>
-              <div className="field-row">
-                <label className="field">
-                  <span>{c.name}</span>
-                  <input name="name" autoComplete="name" placeholder={c.namePh} maxLength={80} required />
-                </label>
-                <label className="field">
-                  <span>{c.reach}</span>
-                  <input name="contact" autoComplete="email" inputMode="email" placeholder={c.reachPh} dir="auto" maxLength={120} required />
-                </label>
+      <div className="contact__hub">
+        <Reveal>
+          <div className="tg-card">
+            <Pattern name="herati" className="tg-card__pat" />
+            <div className="tg-card__top">
+              <span className="tg-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.7 1.5 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.9 3.6c.8.6 1.9.1 2.1-.8L24 5.6c.3-1.1-.8-2-1.9-1.6ZM9.6 14.6l8.6-7.3-6.8 8.6-.4 3.4-1.4-4.7Z" />
+                </svg>
+              </span>
+              <span className="tg-card__badge">{c.tgBadge}</span>
+            </div>
+            <h2 className="tg-card__title">{c.tgTitle}</h2>
+            <p className="tg-card__desc">{c.tgDesc}</p>
+            <div className="tg-card__actions">
+              <Magnetic>
+                <a href={TG.href} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
+                  <span>{c.tgCta}</span>
+                  <Arrow />
+                </a>
+              </Magnetic>
+              <a href={TG.href} target="_blank" rel="noopener noreferrer" className="tg-card__handle" dir="ltr">
+                {TG.text} ↗
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <div className="channel-grid" aria-label={c.otherTitle}>
+            <a href={IG.href} target="_blank" rel="noopener noreferrer" className="channel-card">
+              <span className="channel-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <div className="channel-card__body">
+                <h3>{c.igLabel}</h3>
+                <p>{c.igDesc}</p>
+                <span className="channel-card__handle" dir="ltr">
+                  @{IG.text} ↗
+                </span>
               </div>
-              <input className="hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-              <fieldset className="field">
-                <legend>{c.need}</legend>
-                <Chips name="services" options={c.needs} multi value={services} onChange={setServices} />
-              </fieldset>
-              <fieldset className="field">
-                <legend>{c.budget}</legend>
-                <Chips name="budget" options={c.budgets} value={budget} onChange={setBudget} />
-              </fieldset>
-              <label className="field">
-                <span>{c.message}</span>
-                <textarea name="message" rows={5} placeholder={c.messagePh} maxLength={2000} />
-              </label>
-              {error && (
-                <p className="form-error" role="alert">
-                  {error}
-                </p>
-              )}
-              <button className="btn btn--primary btn--block" disabled={state === 'sending'}>
-                <span>{state === 'sending' ? c.sending : c.send}</span>
-                <Arrow />
-              </button>
-            </motion.form>
-          ) : (
-            <motion.div key="ok" className="contact__ok" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease: EASE }} role="status">
-              <Toranj className="contact__ok-sun" />
-              <h2>{c.okTitle}</h2>
-              <p>{c.okText}</p>
-              <button className="btn btn--ghost" onClick={() => setState('idle')}>
-                <span>{c.again}</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Reveal>
+            </a>
+
+            <a href={`mailto:${EMAIL}`} className="channel-card">
+              <span className="channel-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                  <path d="m3.5 7 8.5 6.2L20.5 7" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <div className="channel-card__body">
+                <h3>{c.emailLabel}</h3>
+                <p>{c.emailDesc}</p>
+                <span className="channel-card__handle" dir="ltr">
+                  {EMAIL} ↗
+                </span>
+              </div>
+            </a>
+          </div>
+        </Reveal>
+      </div>
 
       <aside className="contact__aside">
-        <Reveal delay={0.1}>
+        <Reveal delay={0.12}>
           <Tilt className="info-card">
             <Pattern name="boteh" className="info-card__pat" />
             <h2 className="info-card__h">{c.direct}</h2>
